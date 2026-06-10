@@ -1,0 +1,91 @@
+<html>
+	<head>
+		<title>BMI APP</title>
+		<style>*{
+				font-size:40px;
+				text-align:center;
+				font-family:Cambria;
+			}
+			body{
+				background-color:linen;
+			}	
+			.nav{
+				background-color:black;
+				
+			}
+			.nav a {
+				color:white;
+				text-decoration:none;
+				margin:5%;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="nav">
+			<a href="index.html">Home</a>
+			<a href="aboutus.html">AboutUs</a>
+			<a href="convert.html">Height converter</a>
+
+		</div>
+		<h1>BMI Calci app</h1>
+		<form onsubmit="find(event)">
+			<label>Weight in KG</label>
+			<input type="number" step="0.01" id="id_wt" placeholder="Enter weight in kg"/>
+			<br><br>
+			<label>Height in meters</label>
+			<input type="number" step="0.01" id="id_ht" placeholder="Enter height in meters"/>
+			<br><br>
+			<input type="submit" value="Calculate BMI"/>
+		</form>
+		<h2 id="id_msg"></h2>
+		<script>
+			function find(event)
+			{
+				event.preventDefault();
+				let wt=document.getElementById("id_wt");						
+				let ht=document.getElementById("id_ht");
+				let msg=document.getElementById("id_msg");
+				if(wt.value==="")
+				{
+					alert("Please enter weight");
+					msg.textContent="";
+					wt.focus();
+					return;
+				}
+				if(ht.value==="")
+				{
+					alert("Please enter height");
+					msg.textContent="";
+					ht.focus();
+					return;
+				}
+				let w=parseFloat(wt.value);
+				if(w<1)
+				{
+					alert("Invalid wieght");
+					msg.textContent="";
+					wt.focus();
+					return;	
+				}
+				let h=parseFloat(ht.value);
+				if(h<=0)
+				{
+					alert("Invalid height");
+					msg.textContent="";
+					ht.focus();
+					return;
+				}
+				let bmi=w/(h**2);				
+				if(bmi<18.5)
+					msg.textContent=bmi+" Underweight";
+				else if (bmi<23)
+					msg.textContent=bmi+ "Normal Weight";
+				else if( bmi<25)
+					msg.textContent=bmi+" Overweight(At risk)";
+				else 	
+					msg.textContent=bmi+" Obese"; 	
+			}
+		</script>
+		
+	</body>
+</html>

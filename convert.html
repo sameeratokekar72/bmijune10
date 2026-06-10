@@ -1,0 +1,83 @@
+<html>
+	<head>
+		<title>BMI APP</title>
+		<style>*{
+				font-size:40px;
+				text-align:center;
+				font-family:Cambria;
+			}
+			body{
+				background-color:linen;
+			}	
+			.nav{
+				background-color:black;
+				
+			}
+			.nav a {
+				color:white;
+				text-decoration:none;
+				margin:5%;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="nav">
+			<a href="index.html">Home</a>
+			<a href="aboutus.html">AboutUs</a>
+			<a href="convert.html">Height converter</a>
+		</div>
+		<h1>Height Converter</h1>
+		<form onsubmit="find(event)">
+			<label>Height in feet</label>
+			<input type="number" step="0.01" id="id_ft" placeholder="Enter height in feet"/>
+			<br><br>
+			<label>Height in inch</label>
+			<input type="number" step="0.01" id="id_it" placeholder="Enter height in inch"/>
+			<br><br>
+			<input type="submit" value="Calculate height in meters"/>
+		</form>
+		<h2 id="id_msg"></h2>
+		<script>
+			function find(event)
+			{
+				event.preventDefault();
+				let ft=document.getElementById("id_ft");						
+				let it=document.getElementById("id_it");
+				let msg=document.getElementById("id_msg");	
+				if(ft.value==="")
+				{
+					alert("Please enter feet");
+					ft.focus();
+					return;
+				}
+
+				if(it.value==="")
+				{
+    					alert("Please enter inches");
+    					it.focus();
+    					return;
+				}
+				let feet = parseFloat(ft.value);
+            			let inch = parseFloat(it.value);
+				if(feet<0)
+				{
+					alert("Invalid height");
+					msg.textContent="";
+					ft.focus();
+					return;
+				}
+				if(inch<0)
+				{
+					alert("Invalid height");
+					msg.textContent="";
+					it.focus();
+					return;
+				}
+				let total=(feet*12)+inch;
+				let meter=total * 0.0254;
+				msg.textContent = "Height in meters = "+meter.toFixed(2);
+			}
+		</script>
+		
+	</body>
+</html>
